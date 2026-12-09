@@ -2,18 +2,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_ROOMS 100
+struct Room
+{
+    int roomNo;
+    char type[30];
+    float rent;
+};
 
-typedef struct {
-    int roomNumber;
-    char roomType[30];
-    float price;
-    int isBooked;
-    char guestName[50];
-} Room;
-
-Room rooms[MAX_ROOMS];
-int roomCount = 0;
+struct Booking
+{
+    int customerID;
+    int roomNo;
+    int days;
+};
 
 void addRoom();
 void viewRooms();
@@ -21,5 +22,3 @@ void updateRoom();
 void deleteRoom();
 void bookRoom();
 void cancelBooking();
-int findRoomIndex(int roomNumber);
-void clearInputBuffer();
