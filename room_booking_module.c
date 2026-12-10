@@ -165,3 +165,28 @@ void deleteRoom()
     else
         printf("Room Not Found!\n");
 }
+void bookRoom()
+{
+    FILE *fp;
+    struct Booking b;
+
+    fp=fopen("booking.txt","a");
+
+    printf("Customer ID: ");
+    scanf("%d",&b.customerID);
+
+    printf("Room Number: ");
+    scanf("%d",&b.roomNo);
+
+    printf("Days: ");
+    scanf("%d",&b.days);
+
+    fprintf(fp,"%d %d %d\n",
+            b.customerID,
+            b.roomNo,
+            b.days);
+
+    fclose(fp);
+
+    printf("Room Booked Successfully!\n");
+}
