@@ -233,3 +233,57 @@ void cancelBooking()
     else
         printf("Booking Not Found!\n");
 }
+
+int main()
+{
+    int choice;
+
+    while(1)
+    {
+        printf("\n1. Add Room");
+        printf("\n2. View Rooms");
+        printf("\n3. Update Room");
+        printf("\n4. Delete Room");
+        printf("\n5. Book Room");
+        printf("\n6. Cancel Booking");
+        printf("\n7. Exit");
+
+        printf("\nEnter Choice: ");
+        scanf("%d",&choice);
+
+        switch(choice)
+        {
+            case 1:
+                addRoom();
+                break;
+
+            case 2:
+                viewRooms();
+                break;
+
+            case 3:
+                updateRoom();
+                break;
+
+            case 4:
+                deleteRoom();
+                break;
+
+            case 5:
+                bookRoom();
+                break;
+
+            case 6:
+                cancelBooking();
+                break;
+
+            case 7:
+                exit(0);
+
+            default:
+                printf("\nInvalid Choice!");
+        }
+    }
+
+    return 0;
+}
