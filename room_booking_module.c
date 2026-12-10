@@ -75,3 +75,50 @@ void viewRooms()
 
     fclose(fp);
 }
+void updateRoom()
+{
+    FILE *fp,*temp;
+    struct Room r;
+
+    int roomNo;
+    int found = 0;
+
+    printf("Enter Room Number: ");
+    scanf("%d",&roomNo);
+
+    fp=fopen("room.txt","r");
+    temp=fopen("temp.txt","w");
+
+    while(fscanf(fp,"%d %s %f",
+                 &r.roomNo,
+                 r.type,
+                 &r.rent)!=EOF)
+    {
+        if(r.roomNo==roomNo)
+        {
+            found=1;
+
+            printf("New Type: ");
+            scanf("%s",r.type);
+
+            printf("New Rent: ");
+            scanf("%f",&r.rent);
+        }
+
+        fprintf(temp,"%d %s %.2f\n",
+                r.roomNo,
+                r.type,
+                r.rent);
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    remove("room.txt");
+    rename("temp.txt","room.txt");
+
+    if(found)
+        printf("Room Updated Successfully!\n");
+    else
+        printf("Room Not Found!\n");
+}
