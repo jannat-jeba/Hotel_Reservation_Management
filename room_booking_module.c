@@ -190,3 +190,46 @@ void bookRoom()
 
     printf("Room Booked Successfully!\n");
 }
+void cancelBooking()
+{
+    FILE *fp,*temp;
+
+    int cid,rno,days;
+    int roomNo;
+    int found=0;
+
+    printf("Enter Room Number: ");
+    scanf("%d",&roomNo);
+
+    fp=fopen("booking.txt","r");
+    temp=fopen("temp.txt","w");
+
+    while(fscanf(fp,"%d %d %d",
+                 &cid,
+                 &rno,
+                 &days)!=EOF)
+    {
+        if(rno==roomNo)
+        {
+            found=1;
+        }
+        else
+        {
+            fprintf(temp,"%d %d %d\n",
+                    cid,
+                    rno,
+                    days);
+        }
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    remove("booking.txt");
+    rename("temp.txt","booking.txt");
+
+    if(found)
+        printf("Booking Cancelled!\n");
+    else
+        printf("Booking Not Found!\n");
+}
