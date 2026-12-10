@@ -122,3 +122,46 @@ void updateRoom()
     else
         printf("Room Not Found!\n");
 }
+void deleteRoom()
+{
+    FILE *fp,*temp;
+    struct Room r;
+
+    int roomNo;
+    int found=0;
+
+    printf("Enter Room Number: ");
+    scanf("%d",&roomNo);
+
+    fp=fopen("room.txt","r");
+    temp=fopen("temp.txt","w");
+
+    while(fscanf(fp,"%d %s %f",
+                 &r.roomNo,
+                 r.type,
+                 &r.rent)!=EOF)
+    {
+        if(r.roomNo==roomNo)
+        {
+            found=1;
+        }
+        else
+        {
+            fprintf(temp,"%d %s %.2f\n",
+                    r.roomNo,
+                    r.type,
+                    r.rent);
+        }
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    remove("room.txt");
+    rename("temp.txt","room.txt");
+
+    if(found)
+        printf("Room Deleted Successfully!\n");
+    else
+        printf("Room Not Found!\n");
+}
