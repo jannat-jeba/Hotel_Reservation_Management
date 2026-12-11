@@ -20,7 +20,6 @@ void login()
 {
     char username[20];
     char password[20];
-    printf("\n===== ADMIN LOGIN =====\n");
     printf("Username: ");
     scanf("%s", username);
     printf("Password: ");
